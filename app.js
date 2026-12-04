@@ -157,6 +157,34 @@ const PASOS_TUTORIAL_LOST = TRADUCCIONES.es.steps;
 function obtenerTraduccion() { return TRADUCCIONES[estado.idioma] || TRADUCCIONES.es; }
 
 function obtenerFechaLocalISO(dateObj = new Date()) {
+  function obtenerTemporadaLOST() {
+  const hoy = new Date();
+  const mes = hoy.getMonth() + 1;
+
+  if (mes === 12) return "navidad";
+  if (mes === 10) return "halloween";
+  if (mes === 2) return "sanvalentin";
+  if (mes >= 3 && mes <= 5) return "primavera";
+  if (mes >= 6 && mes <= 8) return "verano";
+  if (mes >= 9 && mes <= 11) return "otono";
+
+  return "normal";
+}
+
+function aplicarTemaTemporadaLOST() {
+  document.body.classList.remove(
+    "lost-navidad",
+    "lost-halloween",
+    "lost-sanvalentin",
+    "lost-primavera",
+    "lost-verano",
+    "lost-otono"
+  );
+
+  document.body.classList.add(
+    "lost-" + obtenerTemporadaLOST()
+  );
+}
   const y = dateObj.getFullYear();
   const m = String(dateObj.getMonth() + 1).padStart(2, "0");
   const d = String(dateObj.getDate()).padStart(2, "0");
